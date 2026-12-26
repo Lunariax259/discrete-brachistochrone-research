@@ -1,0 +1,641 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{mathpazo}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,microtype,xcolor}
+\usepackage[margin=25mm,top=25mm,bottom=24mm,headheight=15pt,headsep=9mm]{geometry}
+\usepackage{fancyhdr,titlesec,caption}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{142F45}
+\definecolor{teal}{HTML}{006E66}
+\definecolor{slate}{HTML}{476073}
+\definecolor{light}{HTML}{CAD9DE}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+pdftitle={Where to place the first joint on a cycloidal ramp},
+pdfauthor={AI-assisted research note},pdfsubject={Inscribed brachistochrones and singular mesh limits}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{slate}MECHANICS\quad /\quad APPROXIMATION THEORY}
+\fancyhead[R]{\small\sffamily\color{teal}Cycloidal ramps}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}AI-assisted research note \enspace / \enspace Not peer reviewed}
+\fancyfoot[R]{\sffamily\color{teal}\thepage}
+\renewcommand{\headrule}{\color{light}\hrule height .6pt}
+\titleformat{\section}{\Large\sffamily\bfseries\color{ink}}{\color{teal}\thesection}{.7em}{}
+\titleformat{\subsection}{\large\sffamily\bfseries\color{teal}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{9pt}
+\titlespacing*{\subsection}{0pt}{11pt}{4pt}
+\captionsetup{hypcap=false,font={small},labelfont={sf,bf,color=teal},labelsep=period,skip=5pt}
+\newtheoremstyle{main}{6pt}{5pt}{\normalfont}{}{\sffamily\bfseries\color{teal}}{.}{.5em}{}
+\theoremstyle{main}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\E}{\mathcal E}
+\newcommand{\ang}{\mathrm{ang}}
+\newcommand{\opt}{\mathrm{opt}}
+\newcommand{\hor}{\mathrm{x}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\lead}[1]{\textsf{\color{teal}\bfseries #1}\enspace}
+\newcommand{\panel}[2]{\par\medskip\noindent\begin{minipage}{\linewidth}
+\centering\includegraphics[width=\linewidth]{figures/#1.pdf}\captionof{figure}{#2}\end{minipage}\par\medskip}
+\setlength{\parskip}{4.2pt plus 0.5pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\allowdisplaybreaks[1]
+\raggedbottom
+\begin{document}
+\color{ink}
+{\sffamily\bfseries\color{teal}\small RESEARCH NOTE\quad / \quad INSCRIBED BRACHISTOCHRONES\par}
+\vspace{6pt}
+{\sffamily\bfseries\fontsize{26}{29}\selectfont
+Where to place the first joint\\on a cycloidal ramp\par}
+\vspace{4pt}
+{\large\itshape Travel-time error, optimal spacing and two limits at zero speed\par}
+\vspace{10pt}
+
+\lead{Abstract.} A bead follows a polygon whose vertices lie on a prescribed cycloid.
+We prove that the fastest inscribed polygon with $n$ chords is unique.
+For a parameter interval of length $L$, equal angle steps and the optimum both
+incur a leading delay $L^3/(96n^2)$ in natural time units.
+Their agreement conceals a local effect. At release from rest the first optimal
+step tends to about $0.87747$ times the mean step. For every fixed positive start
+speed the ratio tends to one. An infinite convex minimization gives the
+transition and the next error term. We enclose two sets of constants using
+rational bounds. Equal horizontal spacing has its own transition, with first-order
+convergence at rest and second-order convergence away from rest.
+
+\panel{geometry}{Six chords on the same half arch. Coordinates are in units of the generating
+radius, with depth increasing downward. The thin dark curve is the cycloid.
+Horizontal spacing leaves a long first chord where the bead is slowest.}
+
+\subsection{The design question}
+Imagine a curved template with holes for mounting straight rails. The holes
+may slide along the template. Where should they go? The difference between
+the two layouts above is visible. The smaller gain obtained by optimizing an
+already good angular mesh is harder to see. We isolate it by subtracting the
+common leading error before taking a limit.
+
+The classical continuous problem gives the cycloid \cite{carlen}.
+For freely placed joints, Agmon and Yizhaq \cite{ay19,ay21} study equal
+segment times and convergence, and Gaebler, Panaggio and Pennings
+\cite{gpp} study symmetry and convergence. Cruz and Torres
+\cite[p.~302]{ct} compare a polygon on the cycloid with one optimized in a
+larger class. Our constraint keeps every vertex on the template.
+None of the optimality conclusions below is asserted for free joints.
+
+\newpage
+\section{From energy conservation to a convex problem}
+Use a downward vertical axis, gravity $g>0$ and a generating radius $R>0$.
+Write $P(t)=R(X(t),Y(t))$, where
+\[
+ X(t)=t-\sin t,\qquad Y(t)=1-\cos t,\qquad 0\le a\le t\le b<2\pi,\quad a<b.
+\]
+The physical start can be translated to the origin. Give the bead initial
+speed $v_0=2\sqrt{gR}\sin(a/2)$. Assume no friction, free choice of the
+initial tangent along the track, and instantaneous redirection at the joints
+without loss of speed. This idealized model excludes impact losses.
+Conservation of energy gives $V(t)^2=v_0^2+2gR(Y(t)-Y(a))$, so
+$V(t)=2\sqrt{gR}\sin(t/2)$ at a vertex. On the smooth arc
+$\norm{P'(t)}=2R\sin(t/2)$, giving duration $L=b-a$ in units of
+$\sqrt{R/g}$. The ratio extends continuously to $t=0$. The subarc inherits the classical minimum
+property by concatenation. Any faster path from $a$ to $b$ at the
+prescribed energy would improve the full arc from $0$ to $b$.
+Our chord estimates also follow directly without this fact.
+
+On a straight chord the tangential acceleration is constant. Its physical
+duration is $2\norm{P(v)-P(u)}/(V(u)+V(v))$, where $u<v$ denote angles
+and $V(\cdot)$ denotes speed. Write $\tau(u,v)$ for that duration in the
+same natural units. Set $h=v-u$, $m=(u+v)/2$, $w=h/4$ and $z=h/2$.
+Then
+\begin{equation}\label{eq:chord}
+ \boxed{\ \tau^2=4h\tan w+G(w)^2\csc^2(m/2),\qquad
+ G(w)=(z-\sin z)\sec w=2(w\sec w-\sin w).\ }
+\end{equation}
+Indeed the coordinate increments divided by $R$ are
+$2(z-\cos m\sin z,\,\sin m\sin z)$, while the sum of the endpoint
+speeds divided by $\sqrt{gR}$ is $4\sin(m/2)\cos w$. Squaring and
+using $1-\cos m=2\sin^2(m/2)$ gives \eqref{eq:chord}.
+
+\begin{theorem}\label{th:unique}
+For each $n\ge1$ there is a unique optimal ordered partition
+$a=t_0<\cdots<t_n=b$. Inserting any strictly interior vertex into
+a chord strictly shortens the trip.
+\end{theorem}
+\begin{proof}
+Set $\tau(u,u)=0$ by continuity, including at the cusp, since
+$m\ge h/2$ and $G=O(h^3)$. We prove joint convexity in $(h,m)$
+with strict inequality whenever the two $h$ values differ.
+
+The first component of the norm in \eqref{eq:chord} is
+$4\sqrt{w\tan w}$. The Taylor series of $\tan w$ has positive odd
+coefficients by $(\tan w)'=1+\tan^2w$. Thus this component is the
+Euclidean norm of a sequence of positive multiples of $w^k$ for $k\ge1$.
+Coordinatewise convexity followed by the triangle inequality gives
+convexity, strict for different $w$ because the quadratic coordinate is strictly convex.
+All series used here converge for $0\le w<\pi/2$.
+
+For the other component, $G$ has positive coefficients in degrees
+$3,5,\ldots$ and no others. Indeed $\sec'=\sec\tan$ gives nonnegative
+coefficients and $\sec''=\sec+2\sec\tan^2$ bounds its coefficient of
+$w^{2k}$ below by $1/(2k)!$. Each $w^p\csc y$, $p\ge2$, is jointly
+convex for $0<y<\pi$. Its Hessian has nonnegative diagonal and determinant
+$p w^{2p-2}\csc^2 y\,[(p-1)+(p-2)\cot^2 y]$.
+Taking the norm of the two nonnegative components preserves convexity
+and the stated strictness.
+
+The sum on the compact closed partition simplex attains a unique minimum
+since distinct partitions differ in some gap. For fixed $u<v$,
+$\tau(u,s)+\tau(s,v)$ is strictly convex in $s$ with equal endpoint
+values. Every interior split improves the time. A repeated node could
+therefore be moved to improve a positive gap, proving interiority.
+\end{proof}
+
+\newpage
+\section{Local delay and optimal node density}\label{sec:density}
+Let $e(h,m)=\tau-h$, $h_j=t_j-t_{j-1}$, $m_j=(t_{j-1}+t_j)/2$,
+$H=L/n$ and $\E=\sum_j e(h_j,m_j)$. Use subscripts $\ang,\opt,\hor$
+for equal angle, optimized and equal horizontal meshes. Throughout,
+uniform bounds hold for $b\le B<2\pi$ and $L\ge\ell>0$ with fixed
+$B,\ell$. Define
+\[
+ A=\frac1{96},\qquad C=\frac1{1152},\qquad
+ q(m)=\frac{19}{92160}+\frac{\csc^2(m/2)}{4608}.
+\]
+\begin{lemma}\label{lem:local}
+Every chord satisfies $e\ge Ah^3$. Uniformly as $h\to0$,
+\begin{equation}\label{eq:local}
+ e(h,m)=Ah^3+C\frac{h^5}{m^2}+O(h^5).
+\end{equation}
+For $m$ bounded away from zero this refines to
+$e=Ah^3+q(m)h^5+O(h^7)$.
+\end{lemma}
+\begin{proof}
+Let $F=4\sqrt{w\tan w}$ and $D=G(w)^2\csc^2(m/2)$.
+The first three terms of $\tan w$ give
+$\tan w/w\ge1+w^2/3+2w^4/15\ge (1+w^2/6)^2$, whence
+$\tau\ge F\ge h+Ah^3$. Taylor expansion gives
+\[
+ F=h+Ah^3+\frac{19h^5}{92160}+O(h^7),\qquad
+ G(w)=h^3/48+O(h^5).
+\]
+Since $\csc^2(m/2)=4/m^2+O(1)$ and $m\ge h/2$, $D=O(h^4)$
+uniformly. In $\tau-F=D/(\tau+F)$ the denominator is
+$2h(1+O(h^2))$. Substitution gives both claims.
+\end{proof}
+The first chord from rest has $m=h/2$, giving $e=h^3/72+O(h^5)$.
+Its cubic coefficient is $4/3$ times the interior value. A fixed-midpoint
+expansion alone would miss the difference.
+
+\begin{theorem}\label{th:leading}
+Both $\E_{\opt}$ and $\E_{\ang}$ equal $nAH^3+O(H^3)$.
+Any meshes with $\E/(nAH^3)\to1$ satisfy
+$\max_j|t_j-(a+jH)|/L\to0$. For fixed $0<a<b<2\pi$ both delays equal
+\begin{equation}\label{eq:smooth}
+ nAH^3+H^4\left[\frac{19L}{92160}
+       +\frac{\cot(a/2)-\cot(b/2)}{2304}\right]+o(H^4).
+\end{equation}
+\end{theorem}
+\begin{proof}
+With $d_j=h_j/H$, $\sum d_j=n$ and
+$\phi(d)=d^3-3d+2=(d-1)^2(d+2)$, the lower bound gives
+\begin{equation}\label{eq:coercive}
+ \E-nAH^3\ge AH^3\sum_j\phi(d_j)\ge 2AH^3\sum_j(d_j-1)^2 .
+\end{equation}
+For equal angles, the extra term in \eqref{eq:local} sums to at most
+$CH^3\sum_{j\ge1}(j-1/2)^{-2}$, and $nH^5=O(H^4)$.
+This proves the leading estimate. The density assertion follows by
+Cauchy--Schwarz from $\sum(d_j-1)^2=o(n)$.
+
+For $a>0$ fixed, the refined expansion on the equal mesh yields
+\eqref{eq:smooth} by midpoint sums for $\int_a^b q(t)\dd t$.
+For the optimum, the same upper bound and \eqref{eq:coercive} imply
+$\sum(d_j-1)^2=O(H)$. Thus $d_j\to1$ uniformly and
+$\sum q(m_j)h_j^5/H^4=\sum q(m_j)d_j^4h_j\to\int_a^b q$.
+The nonnegative cubic excess and the equal-mesh upper bound squeeze
+the optimal delay to the same expansion.
+\end{proof}
+
+\lead{A converse fails.} A uniform limiting density alone cannot ensure
+the sharp constant. At rest take $h_1=Hn^{1/3}$ and distribute the
+remaining angle evenly. The maximum node displacement divided by $L$
+tends to zero, yet $\E/(nAH^3)\to7/3$. Indeed the first chord contributes
+$4/3$ in this normalization. The other gaps are $H(1+o(1))$ and
+contribute one in total, since their singular terms sum to $O(H^3)$
+by comparison with the equal mesh.
+
+\newpage
+\section{A limiting problem for the first few chords}
+For any start, measure the distance from the cusp in units of the mean
+angular gap by $\alpha=a/H$. For an infinite sequence $d_j\ge0$ put
+\[
+ M_j=\alpha+\sum_{i<j}d_i+\tfrac12 d_j,\qquad
+ J_\alpha(d)=\sum_{j=1}^\infty
+ \left[A\phi(d_j)+C\,\frac{d_j^5}{M_j^2}\right].
+\]
+The fraction is defined to be zero if $M_j=0$, consistent with
+$M_j\ge d_j/2$. Define
+\[
+ K(\alpha)=\inf_d J_\alpha(d),\qquad
+ U(\alpha)=J_\alpha(\mathbf1)=C\sum_{j\ge1}(\alpha+j-\tfrac12)^{-2}.
+\]
+There is no constraint on the sum of deviations in this infinite problem.
+The finite mesh can spread any bounded discrepancy over many distant
+intervals. Section~\ref{sec:matching} justifies the passage between problems.
+
+\begin{prop}\label{prop:profile}
+For every $\alpha\ge0$ the infimum is attained by a unique sequence
+$d^\alpha$. Its entries satisfy $1/2<d_j^\alpha<3/2$ and
+$|d_j^\alpha-1|\le c(\alpha+j)^{-2}$ with an absolute constant $c$.
+Moreover
+\begin{equation}\label{eq:profile}
+ 0<K(\alpha)<U(\alpha),\qquad
+ U(0)=\frac{\pi^2}{2304},\qquad K(\alpha)\sim C/\alpha\quad(\alpha\to\infty).
+\end{equation}
+$K$ and each coordinate $d_j^\alpha$ are continuous in $\alpha$.
+\end{prop}
+\begin{proof}
+Since $U(\alpha)\le U(0)=C\pi^2/2$ by the odd reciprocal-square sum,
+the direct method is elementary. Choose a minimizing sequence of energy
+at most $U(0)$, using the unit sequence if needed. Every gap satisfies
+$|d_j-1|\le\sqrt{U(0)/(2A)}=\pi/\sqrt{48}<1/2$. Take a diagonal
+subsequence and pass to the limit on each finite prefix, then increase the
+prefix length. Nonnegativity gives attainment. The function
+$d^5/M^2$ is convex on $d\ge0,M>0$ by its Hessian
+(the determinant is $20d^8/M^6$), with the stated continuous extension
+on $0\le d\le2M$. Strict convexity of $\phi$ gives uniqueness. Zero
+energy would require all gaps to equal one and the fraction to vanish.
+
+For a single coordinate variation the tail can be differentiated term by
+term since $M_j\ge(\alpha+j)/4$. At the minimizer, suppressing superscripts,
+\begin{equation}\label{eq:stationarity}
+ 0=3A(d_i^2-1)+C\left(\frac{5d_i^4}{M_i^2}
+    -\frac{d_i^5}{M_i^3}-2\sum_{j>i}\frac{d_j^5}{M_j^3}\right).
+\end{equation}
+The bracket is $O((\alpha+i)^{-2})$, proving the decay.
+For strict improvement on the unit sequence, perturb $d_1$ by $s$ and
+$d_2$ by $-s$. With $x=\alpha+1/2$, the derivative at zero is
+\[
+ C\left(\frac{5}{x^2}-\frac1{x^3}-\frac{5}{(x+1)^2}
+             -\frac1{(x+1)^3}\right)
+ = C\frac{(2x+1)(4x(x+1)-1)}{x^3(x+1)^3}>0 .
+\]
+Small negative $s$ improves the mesh. The integral test gives
+$U(\alpha)\sim C/\alpha$. Since $\sup_j|d_j^\alpha-1|\to0$, each
+$M_j/(\alpha+j-1/2)$ tends uniformly to one. The singular sum alone
+therefore bounds $K$ below by $(1+o(1))U$.
+
+Finally for converging $\alpha$'s take coordinatewise subsequential limits.
+The decay bound gives a common summable majorant. Comparison with the
+fixed minimizer at the limit and uniqueness prove both continuities.
+\end{proof}
+
+\newpage
+\section{Matching the limiting problem to finite ramps}\label{sec:matching}
+\begin{theorem}\label{th:match}
+Uniformly over the arcs specified in Section~\ref{sec:density}, with $\alpha=a/H$,
+\begin{align}
+ \E_{\ang}&=nAH^3+H^3U(\alpha)+O(H^4),\label{eq:angular}\\
+ \E_{\opt}&=nAH^3+H^3K(\alpha)+O(H^4).\label{eq:optimal}
+\end{align}
+For the optimal gaps, $\sum_{j=1}^n(h_j/H-d_j^\alpha)^2=O(H)$.
+In particular if $a/H\to\lambda<\infty$, the first normalized gap tends
+to $d_1^\lambda$. If $a/H\to\infty$ it tends to one.
+\end{theorem}
+\begin{proof}
+Write $J_{\alpha,n}$ for the first $n$ summands. For any normalized
+gaps of bounded maximum with $\sum d_j=n$, substitution in
+\eqref{eq:local} gives
+\[
+ \frac{\E-nAH^3}{H^3}=J_{\alpha,n}(d)+O(H),
+\]
+since $m_j=HM_j$ and $\sum h_j^5=O(H^4)$.
+The optimum has bounded maximum by \eqref{eq:coercive} and Theorem~\ref{th:leading}.
+Appending unit gaps increases $J_{\alpha,n}$ by at most $C/(\alpha+n)$,
+using the midpoint lower sum for the integral of $x^{-2}$ on $[\alpha+n,\infty)$.
+This proves \eqref{eq:angular} and the lower estimate in \eqref{eq:optimal}.
+
+For the reverse estimate keep the first $k=\lfloor n/2\rfloor$ entries of
+$d^\alpha$ and set all remaining gaps equal to
+$1+\sum_{j\le k}(1-d_j^\alpha)/(n-k)=1+O(1/n)$ by Proposition~\ref{prop:profile}.
+The new tail contributes $O(1/n)$ to each of the two sums since
+$M_j\ge k/2$ there. Thus the optimum extended by ones has
+$J_\alpha\le K(\alpha)+O(H)$. Convexity of the singular terms and
+\[
+ \phi(y)-\phi(x)-\phi'(x)(y-x)=(y-x)^2(y+2x)
+\]
+imply $J_\alpha(d)-K(\alpha)\ge A\sum_j(d_j-d_j^\alpha)^2$,
+using \eqref{eq:stationarity} and $d_j^\alpha\ge1/2$. Summation of tangent
+terms is legitimate since the absolute column sums of the singular
+derivatives are $O((\alpha+j)^{-2})$ and the gaps are bounded.
+This proves the gap estimate. Continuity and decay give the limits.
+\end{proof}
+
+\panel{boundary}{Rest start, $b=\pi$. Left, the first twelve gaps for $n=128$.
+Right, $10^3(\E-nAH^3)/H^3$ with horizontal lines at $10^3 U(0)$ and $10^3 K(0)$.
+The leading error is identical for both designs.}
+
+\lead{Intermediate regime.} If $H\ll a\ll1$ (both $H/a$ and $a$ tend to
+zero), the first correction for both meshes is asymptotic to $CH^4/a$.
+This follows from \eqref{eq:profile}--\eqref{eq:optimal} and agrees with
+the singular part of the coefficient in \eqref{eq:smooth}.
+
+\newpage
+\section{Equal horizontal spacing has a different scale}
+Let $D=X(b)-X(a)$, $\delta=(6D/n)^{1/3}$ and choose
+$X(t_j)=X(a)+jD/n$. Near rest, $X(t)=t^3/6+O(t^5)$, so the first
+horizontal step covers an angular range of order $n^{-1/3}$.
+At rest, this single chord already contributes an error of order $n^{-1}$.
+
+\begin{theorem}\label{th:horizontal}
+If $a/\delta\to\lambda\in[0,\infty)$, set
+$u_j=(\lambda^3+j)^{1/3}$, $r_j=u_j-u_{j-1}$ and
+$p_j=(u_j+u_{j-1})/2$. Then
+\begin{equation}\label{eq:S}
+ \frac{\E_{\hor}}{\delta^3}\longrightarrow S(\lambda)
+ =\sum_{j\ge1}\left(Ar_j^3+C r_j^5/p_j^2\right).
+\end{equation}
+If $a/\delta\to\infty$, including a fixed positive start angle, then
+\begin{equation}\label{eq:reg}
+ \E_{\hor}\sim A\frac{D^2}{n^2}\int_a^b\frac{\dd t}{(1-\cos t)^2}.
+\end{equation}
+In particular for fixed $b$ and $a=0$, $n\E_{\hor}\to6X(b)S(0)$.
+For $a\to0$ with $a/\delta\to\infty$, \eqref{eq:reg} is asymptotic to
+$4AD^2/(3n^2a^3)$.
+\end{theorem}
+\begin{proof}
+Throughout $[0,B]$, $c_1t^2\le X'(t)\le c_2t^2$ for suitable positive
+constants. In the finite-$\lambda$ case, inversion gives
+$t_j/\delta\to u_j$ for each fixed $j$, and the mean value theorem gives
+$h_1=O(\delta)$ by integration of the lower derivative bound, and
+\[
+ t_{j-1}\ge c\delta(j-1)^{1/3},\qquad
+ h_j\le c'\delta(j-1)^{-2/3}\quad(j\ge2).
+\]
+By Lemma~\ref{lem:local}, $e=O(h^3)$ uniformly. Hence the scaled
+summands, extended by zero for $j>n$, have a summable bound of order
+$j^{-2}$. Termwise limits in \eqref{eq:local} give \eqref{eq:S}.
+
+For $a/\delta\to\infty$ the largest $h_j/t_{j-1}$ is
+$O((\delta/a)^3)=o(1)$. Since $|(\log X')'|\le c/t$, the ratio of any
+two values of $X'$ on the same cell tends to one uniformly.
+Also $e(h_j,m_j)=Ah_j^3(1+o(1))$ uniformly. Using
+$h_j=(D/n)/X'(\xi_j)$ for some point on the cell gives
+\[
+ \sum_j h_j^3=\frac{D^2}{n^2}\sum_j\frac{h_j}{X'(\xi_j)^2}
+       \sim\frac{D^2}{n^2}\int_a^b\frac{\dd t}{X'(t)^2}.
+\]
+As $a\to0$ this integral is asymptotic to $4/(3a^3)$.
+\end{proof}
+
+\subsection{Consistency and a practical truncation bound}
+As $\lambda\to\infty$, $r_j=(1+o(1))/(3u^2)$ uniformly on
+$[u_{j-1},u_j]$, since $r_j/u_{j-1}\le1/(3\lambda^3)$.
+Thus $S(\lambda)\sim A\int_\lambda^\infty(3u^2)^{-2}\dd u
+=A/(27\lambda^3)$, matching \eqref{eq:reg}. For $j\ge2$,
+$r_j\le(j-1)^{-2/3}/3$ and $r_j/p_j\le2$. The tail after $N\ge2$
+terms is at most $(A+4C)/(27(N-1))$. At $\lambda=0$ the first
+term alone is $1/72$, explaining most of the observed delay.
+\newpage
+\section{Enclosing the optimal first step}\label{sec:certificate}
+A direct truncation at $N$ loses a tail of order $1/N$. We can retain
+that tail analytically and bound the optimization error by the squared
+gradient. The following enclosure works for \emph{any} rational trial
+prefix satisfying the stated inequalities.
+
+Choose $x_1,\ldots,x_N\ge1/2$ and extend by $x_j=1$ for $j>N$.
+Write $s=\alpha+\sum_{j\le N}x_j\ge1$, $P=J_{\alpha,N}(x)$,
+$p_i=\partial P/\partial x_i$ and
+\begin{equation}\label{eq:radius}
+ W=\sum_{i=1}^N\left(|p_i|+C/s^2\right)^2+\frac{25C^2}{3s^3}.
+\end{equation}
+\begin{prop}\label{prop:certificate}
+The first gap and the limiting value satisfy
+\begin{align}
+ |x_1-d_1^\alpha|&\le\sqrt W/A,\label{eq:first}\\
+ P+C/s-C/(9s^3)-W/(4A)&\le K(\alpha)\le P+C/s.\label{eq:bounds}
+\end{align}
+\end{prop}
+\begin{proof}
+Let $g_i=\partial_i J_\alpha(x)$. For $i\le N$, the missing derivative
+has magnitude $2C\sum_{k\ge1}(s+k-1/2)^{-3}\le C/s^2$ by convex
+midpoint comparison. For $i>N$ put $m=s+i-N-1/2$. Formula
+\eqref{eq:stationarity} for the gradient gives
+$g_i/C=5/m^2-1/m^3-2\sum_{k\ge1}(m+k)^{-3}$.
+The last sum including the factor two is at most $1/m^2$ by integration,
+so $0\le g_i\le5C/m^2$. Midpoint comparison for $t^{-4}$ yields
+$\sum_i g_i^2\le W$.
+
+As in Theorem~\ref{th:match}, support the convex terms at $x$ and keep
+the quadratic remainder of $\phi$. Putting $r=\norm{x-d^\alpha}_2$
+gives $0\ge K(\alpha)-J_\alpha(x)\ge Ar^2-\sqrt W r$.
+This proves \eqref{eq:first} and bounds the value loss by $W/(4A)$.
+To bound the tail in $J_\alpha(x)$, put $m=s+k-1/2$. Then
+\[
+ 0\le\int_{m-1/2}^{m+1/2}t^{-2}\dd t-m^{-2}
+   =\frac{1}{4m^2(m^2-1/4)}\le\frac{1}{3m^4}.
+\]
+Sum and use midpoint comparison once more to obtain \eqref{eq:bounds}.
+\end{proof}
+
+\subsection{Rational verification}
+The accompanying \texttt{certificate.py} proposes $4096$ gaps by
+floating-point iteration and rounds each to a multiple of $10^{-13}$.
+It then recomputes the bounds using rational arithmetic. Each prefix
+summand, own derivative and later derivative contribution is rounded
+down in units of $10^{-24}$. One unit per rounded quantity bounds each
+discarded part. The code adds these allowances before squaring and uses
+an integer square root rounded upward in \eqref{eq:first}. No convergence
+claim for the proposal iteration is needed.
+
+\begin{center}\small
+\begin{tabular}{@{}cll@{}}
+\toprule
+$\alpha$ & Enclosure of $K(\alpha)$ & Enclosure of $d_1^\alpha$\\
+\midrule
+$0$ & $[0.003679747911115,\,0.003679747911120]$ & $[0.87746925,\,0.87747121]$\\
+$1$ & $[0.000792029462297,\,0.000792029462302]$ & $[0.97813092,\,0.97813288]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+From rest, the first angle step is asymptotically about $12.25\%$ shorter
+than average. Since $X(t)\sim t^3/6$, the first horizontal span approaches
+about $67.6\%$ of that on the equal-angle layout.
+
+\newpage
+\section{Numerical checks on finite ramps}\label{sec:finite}
+We evaluated lengths and endpoint speeds directly with 60 decimal digits
+of working precision. The optimization differentiates the Cartesian
+formula, assembles its tridiagonal Hessian in the interior angles, and
+takes damped Newton steps from equal angles. For a computed feasible
+point $t$, convexity gives
+\[
+ 0\le \E(t)-\E_{\opt}\le L\sum_{i=1}^{n-1}|\partial_{t_i}\E(t)|.
+\]
+Across the 21 optimized fixed-arc cases, the largest computed right side
+was below $1.4\times10^{-32}$. The largest discrepancy between the
+Cartesian and trigonometric evaluations across all 63 cases was below
+$2.4\times10^{-61}$. These are floating-point diagnostics. Only the
+bounds in Section~\ref{sec:certificate} use directed rational verification.
+
+\begin{center}
+\captionof{table}{Dimensionless delays for $[0,\pi]$. The last column subtracts
+the leading delay from the optimized result and divides by $H^3$.}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$n$ & Equal $x$ & Equal angle & Optimal & $h_1^{\opt}/H$ & Scaled residual\\
+\midrule
+8 & $3.92981\times10^{-2}$ & $5.32250\times10^{-3}$ & $5.29301\times10^{-3}$ & 0.897210 & 0.00406894\\
+32 & $8.93213\times10^{-3}$ & $3.19527\times10^{-4}$ & $3.18984\times10^{-4}$ & 0.882342 & 0.00377458\\
+128 & $2.15196\times10^{-3}$ & $1.97768\times10^{-5}$ & $1.97680\times10^{-5}$ & 0.878683 & 0.00370331\\
+512 & $5.30193\times10^{-4}$ & $1.23307\times10^{-6}$ & $1.23293\times10^{-6}$ & 0.877773 & 0.00368563\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\panel{rates}{Left, log--log axes for $[0,\pi]$. At $n=512$ equal horizontal
+spacing costs about 430 times the optimal \emph{delay}. Right, the first
+normalized gap for the two arcs $[0,\pi]$ and $[0.5,2.4]$. The dashed
+line marks the limiting ratio at rest.}
+
+\lead{Orders and constants.}
+The two-grid order is $\log_2(\E_{n/2}/\E_n)$. For $[0,\pi]$ at
+$n=512$, the horizontal, angular and optimal orders are $1.0081$,
+$2.0012$ and $2.0010$. For $[0,4.2]$, which includes a climb, they
+are $1.0118$, $2.0012$ and $2.0010$. The horizontal series at rest
+through $30{,}000$ terms gives $0.0142639632$ with omitted tail below
+$1.72\times10^{-8}$. The finite value $\E_{\hor}/\delta^3$ is
+$0.01428551$ at $n=8192$ on $[0,\pi]$.
+
+For $[0.5,2.4]$ at $n=512$, $n^2\E_{\hor}=0.355543$ compared with
+$0.355831$ from \eqref{eq:reg}. After subtracting $nAH^3$ and dividing
+by $H^4$, the optimized value is $0.0019227505$ and the equal-angle
+value is $0.0019227522$. Formula \eqref{eq:smooth} predicts $0.0019227595$.
+
+\newpage
+\section{Changing the speed with fixed physical endpoints}
+A change in $a$ at fixed $R,b$ moves the start. To check the transition
+laws with both endpoints held fixed, set $g=1$ and require displacement
+$(\pi,2)$. For $a$ near zero solve
+\[
+ X(b)-X(a)=\frac{\pi}{2}\big(Y(b)-Y(a)\big),\qquad
+ R=\frac{2}{Y(b)-Y(a)},\qquad v_0=2\sqrt R\sin(a/2).
+\]
+The derivative of the first equation's left side minus right side with
+respect to $b$ is $2$ at $(0,\pi)$. The implicit function theorem gives
+a branch with $b\to\pi$, $R\to1$ and $v_0\sim a$. Physical delay
+is $\sqrt R\,\E$ in these units. Choosing $a=\pi/n$ probes
+$a/H\to1$. Choosing $a=(6\pi/n)^{1/3}$ instead probes $a/\delta\to1$.
+
+\begin{center}
+\captionof{table}{Two sequences with the same physical endpoints. The ratios
+and residuals are dimensionless. The last row uses the limiting problems.}
+\small
+\begin{tabular}{@{}r rrr rr@{}}
+\toprule
+&\multicolumn{3}{c}{Optimal, $a=\pi/n$}
+&\multicolumn{2}{c}{Equal $x$, $a=(6\pi/n)^{1/3}$}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-6}
+$n$ & $a/H$ & $h_1/H$ & $(\E-nAH^3)/H^3$ & $a/\delta$ & $\E/\delta^3$\\
+\midrule
+16 & 1.071960 & 0.982536 & 0.00085808 & 1.118830 & 0.00038583\\
+64 & 1.016181 & 0.979260 & 0.00081301 & 1.040578 & 0.00040397\\
+256 & 1.003940 & 0.978415 & 0.00079754 & 1.015214 & 0.00039054\\
+1024 & 1.000979 & 0.978203 & 0.00079342 & 1.005901 & 0.00038183\\
+\midrule
+$\infty$ & 1 & $\approx0.97813$ & $\approx0.00079203$ & 1 & $\approx0.0003751$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The horizontal residual initially rises and then falls. Its limiting
+series through $30{,}000$ terms gives $0.0003750743$, with the same tail
+bound as in Section~\ref{sec:finite}. No monotonicity assumption enters either theorem.
+
+\subsection{What the two scales mean}
+A short angular cell at a positive start speed has essentially the same
+cubic cost wherever it is placed. An angular mesh first notices the cusp
+when $a$ is comparable to one angular gap, of order $n^{-1}$. A horizontal
+mesh first notices it when $X(a)$ is comparable to a horizontal gap,
+so $a$ is of order $n^{-1/3}$. The two thresholds therefore describe
+different physical ranges even for the same endpoints and the same
+number of rails.
+
+\subsection{Limits of the model}
+Equal-angle sampling is a simple leading-order prescription. Its limiting
+node density in the horizontal coordinate is $1/(L X'(t))$ in units of
+$R$, which grows like $x^{-2/3}$ near a rest start. This density alone
+does not determine the first gap. The finite correction depends on the
+constraint that the joints stay on the cycloid. Releasing them enlarges
+the feasible set and can only lower the minimum. Estimating the difference
+between those two minima and quantifying the effect of speed loss at
+a real joint are separate questions left open here.
+
+\newpage
+\section{Research context and verification guide}
+\subsection{How this question differs from earlier ones}
+The use of chords, the speed formula for a straight segment, and the
+continuous cycloid are established ideas. In particular,
+Agmon and Yizhaq \cite{ay19} already address initial velocity in the
+free-joint problem. Their later work \cite{ay21} and the study by
+Gaebler, Panaggio and Pennings \cite{gpp} address convergence to the
+continuous solution. A numerical comparison with an inscribed layout
+appears in Cruz and Torres \cite{ct}. Other constructions include the
+lattice approach of Abdul-Hafidh \cite{lattice}.
+
+We derived the joint convexity argument, the two scaling laws and the
+infinite-profile enclosure here for the prescribed-template formulation.
+This is a focused comparison with the cited literature, including public
+abstracts for the discrete-problem papers. It cannot establish priority.
+The manuscript and code were prepared with AI assistance in Codex. No
+human authorship or institutional endorsement is implied. The results
+have not undergone peer review.
+
+\subsection{Reproducing the checks}
+All calculations use the dimensionless parameter $t$. The following
+files are in the accompanying project. Instructions and tested package
+versions are in \texttt{README.md}.
+
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\item \texttt{cycloid.py} evaluates the Cartesian and trigonometric formulas
+separately, constructs meshes and solves for the finite optimum.
+\item \texttt{certificate.py} checks the infinite-profile bounds independently
+of the finite-mesh solver, using only Python's standard library.
+\item \texttt{experiments.py} generates the data for the tables. \texttt{figures.py} draws the geometry and reads the stored
+comparisons for the remaining figures.
+\item \texttt{test\_cycloid.py} checks quadrature along straight segments,
+analytic derivatives, a two-chord stationary point, endpoint matching,
+local coefficients, rational enclosures and archived convergence data.
+\end{itemize}
+
+\begingroup
+\small
+\renewcommand{\refname}{References}
+\begin{thebibliography}{9}\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{carlen}
+E.~A. Carlen. \href{https://sites.math.rutgers.edu/~carlen/292S13/brach.pdf}{Note on the Brachistochrone Problem}.
+Rutgers University, course notes, 21 April 2013.
+\bibitem{ay19}
+D. Agmon and H. Yizhaq. The remarkable properties of the discrete
+brachistochrone. \emph{European Journal of Physics} \textbf{40} (2019),
+035005. \href{https://doi.org/10.1088/1361-6404/ab0801}{doi:10.1088/1361-6404/ab0801}.
+\bibitem{ay21}
+D. Agmon and H. Yizhaq. From the discrete to the continuous brachistochrone:
+a tale of two proofs. \emph{European Journal of Physics} \textbf{42} (2021),
+015004. \href{https://doi.org/10.1088/1361-6404/abaf41}{doi:10.1088/1361-6404/abaf41}.
+\bibitem{gpp}
+D.~J. Gaebler, M.~J. Panaggio and T.~J. Pennings. The discrete brachistochrone.
+\emph{Mathematics Magazine} \textbf{96} (2023), 376--390.
+\href{https://doi.org/10.1080/0025570X.2023.2231836}{doi:10.1080/0025570X.2023.2231836}.
+\bibitem{ct}
+P.~A.~F. Cruz and D.~F.~M. Torres. Evolution strategies in optimization
+problems. \emph{Proceedings of the Estonian Academy of Sciences, Physics,
+Mathematics} \textbf{56} (2007), 299--309.
+\href{https://doi.org/10.3176/phys.math.2007.4.02}{doi:10.3176/phys.math.2007.4.02}.
+\bibitem{lattice}
+E.~H. Abdul-Hafidh. A new approach to solve the brachistochrone problem by
+constructing a lattice unit cell. \emph{Heliyon} \textbf{8} (2022), e11994.
+\href{https://doi.org/10.1016/j.heliyon.2022.e11994}{doi:10.1016/j.heliyon.2022.e11994}.
+\end{thebibliography}
+\endgroup
+\end{document}
